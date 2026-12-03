@@ -29,6 +29,7 @@ Interactive HTML mockups for the CRCR HUD integration. These mockups demonstrate
 | [Artifact URL Tooltip](mockups/artifact-url-tooltip-mockup.html) | Render "View artifacts" when `artifact_url` is set | [#8546](https://github.com/pytorch/test-infra/issues/8546) |
 | [Metrics Page Tabs](mockups/crcr-metrics-tabs-mockup.html) | PR / Nightly tabs on CRCR metrics page | [#8538](https://github.com/pytorch/test-infra/pull/8538) |
 | [Summary Sentence](mockups/crcr-summary-sentence-mockup.html) | Separate Pull Requests and Nightly HUD links | [#8537](https://github.com/pytorch/test-infra/pull/8537) |
+| [Release Navigation and Index](mockups/release-nav-entry-mockup.html) | Place Release directly after CRCR in global navigation and open a release-level readiness table | [#9462](https://github.com/pytorch/test-infra/issues/9462) |
 
 ### Relay Operations Exploration
 

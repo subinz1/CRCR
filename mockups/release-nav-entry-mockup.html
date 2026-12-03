@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Release Portal navigation mockup</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --canvas: #202020;
+        --nav: #292929;
+        --surface: #303030;
+        --surface-raised: #353535;
+        --rule: #4a4a4a;
+        --text: #e7e7e7;
+        --muted: #b7b7b7;
+        --link: #43a1f5;
+        --green: #61be73;
+        --amber: #f0b84b;
+        --red: #ec6a5f;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background: var(--canvas);
+        color: var(--text);
+        font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      a { color: var(--link); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        min-height: 62px;
+        gap: 25px;
+        overflow-x: auto;
+        padding: 0 30px;
+        background: var(--nav);
+        border-bottom: 1px solid var(--rule);
+        white-space: nowrap;
+      }
+
+      .site-nav a { flex: 0 0 auto; font-size: 16px; }
+      .site-nav .brand { color: #f0f0f0; font-weight: 650; }
+      .site-nav .release-link { color: #f0f0f0; font-weight: 650; }
+      .site-nav .release-link::after {
+        display: block;
+        height: 2px;
+        margin-top: 18px;
+        background: var(--link);
+        content: "";
+      }
+      .site-nav .spacer { flex: 1 0 30px; }
+      .site-nav .utility { color: var(--link); }
+
+      main { max-width: 1280px; margin: 0 auto; padding: 36px 30px 56px; }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      h1 { margin: 0; font-size: clamp(28px, 4vw, 38px); font-weight: 500; letter-spacing: -0.02em; }
+      .intro { max-width: 750px; margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+
+      .caption {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 32px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .tabs { display: flex; gap: 4px; margin-top: 18px; border-bottom: 1px solid var(--rule); }
+      .tab {
+        border: 0;
+        border-bottom: 3px solid transparent;
+        padding: 10px 14px 9px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+      }
+      .tab[aria-selected="true"] { border-bottom-color: var(--link); color: var(--text); }
+
+      .table-frame { overflow-x: auto; margin-top: 14px; border: 1px solid var(--rule); background: var(--surface); }
+      table { width: 100%; min-width: 890px; border-collapse: collapse; }
+      th, td { padding: 16px 18px; text-align: left; vertical-align: middle; }
+      th {
+        color: var(--muted);
+        background: #2b2b2b;
+        border-bottom: 1px solid var(--rule);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      td { border-bottom: 1px solid var(--rule); }
+      tbody tr:last-child td { border-bottom: 0; }
+      tbody tr:hover { background: var(--surface-raised); }
+
+      .release-name { display: block; color: var(--link); font-size: 16px; font-weight: 650; }
+      .detail { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+      .state { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+      .state::before { width: 8px; height: 8px; border-radius: 50%; content: ""; }
+      .state.ready::before { background: var(--green); }
+      .state.watch::before { background: var(--amber); }
+      .state.hold::before { background: var(--red); }
+      .evidence { color: var(--text); }
+      .evidence strong { color: var(--green); font-weight: 650; }
+      .evidence.warn strong { color: var(--amber); }
+      .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+      .row-action { font-weight: 600; }
+
+      .note {
+        margin: 18px 0 0;
+        padding: 13px 15px;
+        border-left: 3px solid var(--link);
+        background: #272727;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .recorded[hidden] { display: none; }
+
+      @media (max-width: 720px) {
+        .site-nav { gap: 18px; min-height: 54px; padding: 0 16px; }
+        .site-nav a { font-size: 14px; }
+        .site-nav .optional, .site-nav .spacer { display: none; }
+        .site-nav .release-link::after { margin-top: 15px; }
+        main { padding: 26px 16px 40px; }
+        .caption { display: block; }
+        .caption span { display: block; margin-top: 4px; }
+        th, td { padding: 14px 15px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="brand" href="../index.html">PyTorch CI HUD</a>
+      <a href="#">PyTorch</a>
+      <a class="optional" href="#">ExecuTorch</a>
+      <a class="optional" href="#">TorchVision</a>
+      <a class="optional" href="#">Helion</a>
+      <a href="#">CRCR</a>
+      <a class="release-link" href="#release" aria-current="page">Release</a>
+      <span class="spacer"></span>
+      <a class="utility" href="#">Tests</a>
+      <a class="utility" href="#">KPIs</a>
+      <a class="utility" href="#">Dev Infra</a>
+    </nav>
+
+    <main id="release">
+      <p class="eyebrow">Release Portal</p>
+      <h1>Release readiness</h1>
+      <p class="intro">A single release-level view of the evidence needed to move forward. This is an illustrative mockup; it does not use production release data.</p>
+
+      <div class="caption">
+        <strong>Releases in flight</strong>
+        <span>Evidence is grouped by release, not by individual workflow.</span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Release groups">
+        <button class="tab" id="active-tab" type="button" role="tab" aria-controls="active" aria-selected="true">In flight</button>
+        <button class="tab" id="recorded-tab" type="button" role="tab" aria-controls="recorded" aria-selected="false">Recorded</button>
+      </div>
+
+      <section id="active" role="tabpanel" aria-labelledby="active-tab">
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Release</th>
+                <th scope="col">Current phase</th>
+                <th scope="col">Release evidence</th>
+                <th scope="col">CRCR status</th>
+                <th scope="col">Last observed</th>
+                <th scope="col"><span class="detail"> </span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a class="release-name" href="#">2.12.0</a><span class="detail">release branch · rc2</span></td>
+                <td><span class="state watch">Candidate validation</span><span class="detail">Awaiting the final artifact checks</span></td>
+                <td class="evidence warn"><strong>14 / 16</strong><span class="detail">2 observations need attention</span></td>
+                <td><span class="state watch">3 of 4 reporting</span><span class="detail">1 downstream result pending</span></td>
+                <td class="count">12 min ago</td>
+                <td><a class="row-action" href="#">Open board</a></td>
+              </tr>
+              <tr>
+                <td><a class="release-name" href="#">2.11.0</a><span class="detail">release branch · rc5</span></td>
+                <td><span class="state ready">Final validation</span><span class="detail">All required checks have evidence</span></td>
+                <td class="evidence"><strong>16 / 16</strong><span class="detail">No incomplete observations</span></td>
+                <td><span class="state ready">4 of 4 reporting</span><span class="detail">Latest downstream results received</span></td>
+                <td class="count">43 min ago</td>
+                <td><a class="row-action" href="#">Open board</a></td>
+              </tr>
+              <tr>
+                <td><a class="release-name" href="#">2.10.0</a><span class="detail">release branch · rc8</span></td>
+                <td><span class="state hold">Validation paused</span><span class="detail">A blocking release step needs review</span></td>
+                <td class="evidence warn"><strong>11 / 16</strong><span class="detail">5 observations incomplete</span></td>
+                <td><span class="state hold">2 of 4 reporting</span><span class="detail">Do not use as a promotion signal</span></td>
+                <td class="count">2 h ago</td>
+                <td><a class="row-action" href="#">Open board</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="recorded" id="recorded" role="tabpanel" aria-labelledby="recorded-tab" hidden>
+        <div class="table-frame">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Release</th>
+                <th scope="col">Outcome</th>
+                <th scope="col">Recorded evidence</th>
+                <th scope="col">Completed</th>
+                <th scope="col"><span class="detail"> </span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a class="release-name" href="#">2.9.0</a><span class="detail">final release</span></td>
+                <td><span class="state ready">Published</span></td>
+                <td class="evidence"><strong>16 / 16</strong><span class="detail">Evidence retained for audit</span></td>
+                <td class="count">Nov 28</td>
+                <td><a class="row-action" href="#">View record</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="note">The navigation entry is placed directly after <strong>CRCR</strong>. The release table makes the next actionable release state visible without turning the global HUD into a second workflow matrix.</p>
+    </main>
+
+    <script>
+      const activeTab = document.querySelector("#active-tab");
+      const recordedTab = document.querySelector("#recorded-tab");
+      const activePanel = document.querySelector("#active");
+      const recordedPanel = document.querySelector("#recorded");
+
+      function selectPanel(showRecorded) {
+        activeTab.setAttribute("aria-selected", String(!showRecorded));
+        recordedTab.setAttribute("aria-selected", String(showRecorded));
+        activePanel.hidden = showRecorded;
+        recordedPanel.hidden = !showRecorded;
+      }
+
+      activeTab.addEventListener("click", () => selectPanel(false));
+      recordedTab.addEventListener("click", () => selectPanel(true));
+    </script>
+  </body>
+</html>
