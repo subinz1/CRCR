@@ -80,37 +80,40 @@ Weekly status reports summarizing CRCR development progress.
 | [#8538](https://github.com/pytorch/test-infra/pull/8538) | PR/Nightly tabs on metrics page |
 | [#8555](https://github.com/pytorch/test-infra/pull/8555) | Fix query double-counting via run_id partition |
 
-### Current stacks and follow-up
+### Event participation and relay health
 
 | PR / Issue | Title | Status |
 |------------|-------|--------|
-| [#8801](https://github.com/pytorch/test-infra/pull/8801) | Detect overdue in-progress health probes | Open |
-| [#8834](https://github.com/pytorch/test-infra/pull/8834) | Add health card triage details | Open, stacked on #8801 |
-| [#8854](https://github.com/pytorch/test-infra/pull/8854) | Event participation allowlist schema | Open |
-| [#8855](https://github.com/pytorch/test-infra/pull/8855) | Filter nightly-only backends from Pull Requests | Open, stacked |
-| [#8856](https://github.com/pytorch/test-infra/pull/8856) | Filter relay dispatch by event participation | Open, stacked |
-| [pytorch#197864](https://github.com/pytorch/pytorch/pull/197864) | Configure L2 backends for nightly reporting | Draft; follows test-infra deployment |
+| [#8801](https://github.com/pytorch/test-infra/pull/8801) | Detect overdue in-progress health probes | Merged |
+| [#8834](https://github.com/pytorch/test-infra/pull/8834) | Add health card triage details | Merged |
+| [#8854](https://github.com/pytorch/test-infra/pull/8854) | Event participation allowlist schema | Merged |
+| [#8855](https://github.com/pytorch/test-infra/pull/8855) | Filter nightly-only backends from Pull Requests | Merged |
+| [#8856](https://github.com/pytorch/test-infra/pull/8856) | Filter relay dispatch by event participation | Merged |
+| [pytorch#197864](https://github.com/pytorch/pytorch/pull/197864) | Configure L2 backends for nightly reporting | Closed without merge |
 
-### Earlier / in progress
+### Earlier work
 
 | PR / Issue | Title | Status |
 |------------|-------|--------|
-| [#8693](https://github.com/pytorch/test-infra/pull/8693) | L3 promotion/demotion readiness panel (14d / 7d windows) | Open |
-| [#8694](https://github.com/pytorch/test-infra/pull/8694) | Write-once guard for nightly/periodic finalize | Open |
-| [#8695](https://github.com/pytorch/test-infra/pull/8695) | Fix nightly dashboard partial rows at window boundary | Open |
-| [#8696](https://github.com/pytorch/test-infra/pull/8696) | Nightly summary stats from matrix data | Open |
-| [#8697](https://github.com/pytorch/test-infra/pull/8697) | Hide crcr-test from nightly CI summary table | Open |
-| [#8730](https://github.com/pytorch/test-infra/pull/8730) | PR matrix: report jobs for latest commit SHA only | Open |
-| [#8707](https://github.com/pytorch/test-infra/pull/8707) | Max execution time excludes timed-out jobs | Open |
-| [#8676](https://github.com/pytorch/test-infra/issues/8676) | State-machine validation for nightly/periodic callbacks | Open |
-| [#8623](https://github.com/pytorch/test-infra/issues/8623) | Long-term xfail / xcancel policy | Open |
+| [#8693](https://github.com/pytorch/test-infra/pull/8693) | L3 promotion/demotion readiness panel (14d / 7d windows) | Merged |
+| [#8694](https://github.com/pytorch/test-infra/pull/8694) | Write-once guard for nightly/periodic finalize | Merged |
+| [#8695](https://github.com/pytorch/test-infra/pull/8695) | Fix nightly dashboard partial rows at window boundary | Merged |
+| [#8696](https://github.com/pytorch/test-infra/pull/8696) | Nightly summary stats from matrix data | Merged |
+| [#8697](https://github.com/pytorch/test-infra/pull/8697) | Hide crcr-test from nightly CI summary table | Merged |
+| [#8730](https://github.com/pytorch/test-infra/pull/8730) | PR matrix: report jobs for latest commit SHA only | Merged |
+| [#8707](https://github.com/pytorch/test-infra/pull/8707) | Max execution time excludes timed-out jobs | Merged |
+| [#8676](https://github.com/pytorch/test-infra/issues/8676) | State-machine validation for nightly/periodic callbacks | Closed |
+| [#8623](https://github.com/pytorch/test-infra/issues/8623) | Long-term xfail / xcancel policy | Closed |
 
 ## Related Repositories
 
 | Repo | Description |
 |------|-------------|
 | [pytorch/test-infra](https://github.com/pytorch/test-infra) | HUD frontend, ClickHouse queries, Lambda functions |
-| [pytorch/crcr-test](https://github.com/pytorch/crcr-test) | CRCR health probe repo (L2) |
+| [pytorch/crcr-test](https://github.com/pytorch/crcr-test) | CRCR health probe repo |
 | [pytorch/rfcs](https://github.com/pytorch/rfcs) | RFC-0056 for nightly/periodic CI |
-| [TorchedHat/pytorch-redhat-ci](https://github.com/TorchedHat/pytorch-redhat-ci) | RHEL 9.6 downstream CI (L3) |
+| [TorchedHat/pytorch-redhat-ci](https://github.com/TorchedHat/pytorch-redhat-ci) | RHEL downstream nightly and release CI |
 | [subinz1/pytorch-targeted-tests](https://github.com/subinz1/pytorch-targeted-tests) | Diff-based test selection for nightly CI |
+
+Backend levels and opted-in events can change; see the current
+[PyTorch allowlist](https://github.com/pytorch/pytorch/blob/main/.github/allowlist.yml).
