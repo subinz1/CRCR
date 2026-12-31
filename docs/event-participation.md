@@ -13,10 +13,11 @@ requiring it to run for every upstream pull request.
 | Event | Typical producer | Purpose |
 |---|---|---|
 | `pull_request` | PyTorch PR webhook | Validate an upstream change before or alongside merge |
-| `nightly` | Downstream scheduled CI | Report compatibility for a PyTorch commit SHA |
+| `nightly` | Scheduled upstream dispatch or downstream CI | Report compatibility for a PyTorch commit SHA |
+| `release` | Release dispatch or downstream release workflow | Report compatibility for a verified release-candidate or GA tag and commit |
 
-Legacy allowlist entries participate in both classes so their behavior does not
-change when event metadata is introduced. A backend that needs a narrower scope
+Entries without event metadata default to `pull_request` and `nightly`;
+`release` requires an explicit opt-in. A backend that needs a narrower scope
 declares it explicitly, for example:
 
 ```yaml
@@ -48,3 +49,18 @@ self-reporting the final jobs.
 The sequence is important: an older parser may only understand the historical
 list form of the allowlist. See [dispatch semantics](dispatch-semantics.md) and
 [nightly-only backends](nightly-only-backends.md).
+
+## Release dispatch and collection
+
+The upstream [release dispatch workflow](https://github.com/pytorch/test-infra/blob/main/.github/workflows/crcr-release-dispatch.yml)
+checks daily at 15:00 UTC for the newest release candidate whose binary builds
+have succeeded and dispatches it to opted-in downstreams. A maintainer can also
+dispatch a specific RC or GA tag manually; the explicit-tag path does not wait
+for binary builds. Consult the workflow for the current behavior before a run.
+
+Downstream callbacks identify the release tag and the PyTorch commit they tested.
+The relay verifies that the tag exists and points to that commit. The workflow's
+scan records results already reported when the scan runs; it does not wait for
+the jobs just dispatched. Their results can therefore appear in the Release
+Portal on a later scan. The [release integration issue](https://github.com/pytorch/test-infra/issues/9573)
+and [CRCR dashboard](https://hud.pytorch.org/crcr) provide further context.

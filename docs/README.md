@@ -16,8 +16,8 @@ mockups in [`../mockups/`](../mockups/).
 
 ## Event participation and routing
 
-- [Event participation](event-participation.md) explains which backends take
-  part in pull-request versus nightly reporting.
+- [Event participation](event-participation.md) explains pull-request, nightly,
+  and release reporting, including release dispatch and scan timing.
 - [Dispatch semantics](dispatch-semantics.md) maps upstream webhook inputs to
   downstream dispatches.
 - [Nightly-only backends](nightly-only-backends.md) describes the intended HUD
